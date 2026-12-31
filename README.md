@@ -7,8 +7,8 @@
 | # | Sub-question | Role | Notebook |
 |---|---|---|---|
 | 1 | How big was the small class effect **during** the experiment (K–3)? | Descriptive | 03, 04 |
-| 2 | **Does the advantage last after the experiment, through grade 8 – in math and in reading?** | **Primary** – 6 tests, Holm correction | 03 |
-| 3 | Is the answer robust to **loss to follow-up**? | Robustness check for 2 (weights, truncation, variance estimators) | 05, 08 |
+| 2 | **Does the advantage last after the experiment, through grade 8 – in math and in reading?** | **Primary** – 6 tests, Holm correction | 03, 09 |
+| 3 | Is the answer robust to **loss to follow-up**? | Robustness check for 2 (weights, truncation, variance estimators, schools) | 05, 08 |
 | 4 | Is there a difference in **high school graduation**? | Secondary – 2 tests, Holm correction | 06 |
 | 5 | **Who gains more** from a small class? (interactions) | Secondary – 18 tests, Holm correction | 07 |
 
@@ -21,11 +21,13 @@ Also checked throughout (descriptive): does the teacher aide make a difference?
 - **Sub-question 3:** the result is **robust**. With loss-to-follow-up weights the effects change very little (a bit larger),
   and all 6 tests stay significant – also with bootstrap standard errors.
   The weights are not extreme (smallest $\hat p$ = 7%, largest weight ≈ 14), capping $\hat p$ at 1%, 2%, 5% or 10% changes nothing,
-  and all 6 tests stay significant with every variance estimator (model-based, sandwich, cluster by school, bootstrap).
+  and all 6 tests stay significant with every variance estimator (model-based, sandwich, cluster by school, bootstrap, bootstrap by school).
+  School fixed effects, with or without weights, give the same answer: 6 of 6 significant (largest Holm p = 0.026).
 - **Sub-question 4:** small classes graduate 2–5 percentage points more. After Holm, both tests are significant
   **only** with school fixed effects **and** weights (p = 0.024), not in the other versions. A positive trend, not a firm claim.
 - **Sub-question 5:** the long-term benefit is larger for **low-income students** (free lunch): in grade 8 reading,
-  0.24 SD vs 0.03 SD – the only interaction significant after Holm (1 of 18). It holds with weights and with school fixed effects.
+  0.24 SD vs 0.03 SD – the only interaction significant after Holm (1 of 18). It holds with weights and with school fixed effects,
+  but not when we add standard errors by school to both (Holm p = 0.10). Suggestive, not a firm claim.
 - The teacher aide makes no difference.
 
 ## Data
@@ -40,12 +42,13 @@ Source: [Harvard Dataverse, hdl:1902.1/10766](https://dataverse.harvard.edu/data
 |---|---|
 | `01_explore_data` | First look: who is in the data, randomization check, class sizes, scores, dropout, switching |
 | `02_grade5_drop` | Why grade 5 has so few scores, and whether we can use it |
-| `03_class_type_effects` | Effects by grade (math and reading) with 95% CI; Holm correction on the 6 primary tests |
+| `03_class_type_effects` | Effects by grade (math and reading) with 95% CI; Holm correction on the 6 primary tests; school fixed effects |
 | `04_anova` | ANOVA in every grade, with visualization (descriptive) |
-| `05_loss_to_follow_up` | Weights for students who left, sensitivity of the results, bootstrap standard errors |
+| `05_loss_to_follow_up` | Weights for students who left, sensitivity of the results, bootstrap by students and by school |
 | `06_graduation` | High school graduation by class type, with weights and school fixed effects |
 | `07_interactions` | Which students gain more or less from a small class, with weights and school fixed effects |
-| `08_weights_and_variance` | Are the weights extreme? Truncation of $\hat p$ (1%, 2%, 5%, 10%), and four variance estimators with weights |
+| `08_weights_and_variance` | Are the weights extreme? Truncation of $\hat p$ (1%, 2%, 5%, 10%), and five variance estimators with weights |
+| `09_report_figures` | Table and figures made for the report: background, follow-up by grade, the 6 primary tests in five versions |
 
 ## Main decisions
 
@@ -58,15 +61,16 @@ Source: [Harvard Dataverse, hdl:1902.1/10766](https://dataverse.harvard.edu/data
   the 6 primary tests (small vs regular, math and reading, grades 6, 7, 8), and separately the tests in 06 and 07.
   All other comparisons are descriptive.
 - **Loss to follow-up:** inverse probability weights from a logistic regression on information from study entry;
-  bootstrap (1,000 resamples) for the standard errors of the primary tests.
+  bootstrap (1,000 resamples, by students and by school) for the standard errors of the primary tests.
   Large weights are **capped, not dropped** ($\hat p$ floor), as a sensitivity check.
 - **School:** the school at entry to the study (80 schools), used for school fixed effects (linear regression with a dummy per school)
   and for cluster standard errors.
 
 ## Limitations
 
-- School fixed effects are in 06 and 07; the primary tests in 03 and a bootstrap by school are still in progress.
 - The weights only fix dropout that is explained by the variables in the model.
+- Only 43% of the students have graduation data.
+- Free lunch is a rough measure of family income.
 
 ## Setup
 
